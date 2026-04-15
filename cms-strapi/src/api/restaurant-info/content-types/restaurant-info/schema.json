@@ -1,0 +1,26 @@
+{
+  "kind": "singleType",
+  "collectionName": "restaurant_infos",
+  "info": {
+    "singularName": "restaurant-info",
+    "pluralName": "restaurant-infos",
+    "displayName": "RestaurantInfo"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "Name": {
+      "type": "string"
+    },
+    "Address": {
+      "type": "text"
+    },
+    "WorkingHours": {
+      "type": "json"
+    },
+    "Capacity": {
+      "type": "integer"
+    }
+  }
+}
