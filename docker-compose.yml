@@ -1,0 +1,49 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - NODE_ENV=development
+      # Assumes backend is running on port 3001 as defined in Nest config
+      - NEXT_PUBLIC_API_URL=http://localhost:3001
+    depends_on:
+      - backend-nest
+
+  backend-nest:
+    build:
+      context: ./backend-nest
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend-nest:/app
+      - /app/node_modules
+      - /app/dist
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      # Pointing to Strapi URL
+      - STRAPI_URL=http://cms-strapi:1337
+    depends_on:
+      - cms-strapi
+
+  cms-strapi:
+    build:
+      context: ./cms-strapi
+      dockerfile: Dockerfile
+    ports:
+      - "1338:1337"
+    volumes:
+      - ./cms-strapi:/app
+      - /app/node_modules
+      - /app/build
+      - /app/.cache
+    environment:
+      - NODE_ENV=development
